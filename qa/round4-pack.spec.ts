@@ -144,16 +144,20 @@ test('goal HUD icon zoom L4', async ({ page }) => {
     const c = document.querySelector('#hud .goal-chip') as HTMLElement | null
     return c && c.getBoundingClientRect().width > 0
   })
-  const icon = chip.locator('img.goal-bonbon-ico, .goal-ico').first()
-  const chipBox = await chip.boundingBox()
-  expect(chipBox?.width ?? 0).toBeGreaterThanOrEqual(16)
-  const box = (await icon.boundingBox()) ?? chipBox
-  expect(box?.width ?? 0).toBeGreaterThanOrEqual(14)
+  // The game rebuilds the goal chips every frame, so an element found in one step can be gone by the next. Measure the
+  // chip and its icon together.
+  const { chipWidth, box } = await page.evaluate(() => {
+    const c = document.querySelector('#hud .goal-chip')!
+    const r = (c.querySelector('img.goal-bonbon-ico, .goal-ico') ?? c).getBoundingClientRect()
+    return { chipWidth: c.getBoundingClientRect().width, box: { x: r.x, y: r.y, width: r.width, height: r.height } }
+  })
+  expect(chipWidth).toBeGreaterThanOrEqual(16)
+  expect(box.width).toBeGreaterThanOrEqual(14)
   await page.screenshot({
     path: '/opt/cursor/artifacts/round4-goal-hud_390x844.png',
-    clip: box ?? undefined,
+    clip: box,
   })
-  await page.screenshot({ path: 'qa/shots/round4-goal-hud_390x844.png', clip: box ?? undefined })
+  await page.screenshot({ path: 'qa/shots/round4-goal-hud_390x844.png', clip: box })
 })
 
 test('results landscape 844x390', async ({ page }) => {
