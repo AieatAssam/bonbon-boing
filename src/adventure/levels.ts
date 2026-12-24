@@ -154,8 +154,7 @@ export function buildLevel(id: number): AdventureLevelDef {
   if (MOVE_OVERRIDES[id] != null) moves = MOVE_OVERRIDES[id]!
   else if (id >= 13 && id <= 24) moves = moveBudgetFromGoals(goals)
   else if (chapter === 1 && id > 8) moves = 22
-  else if (chapter === 2) moves = moveBudgetFromGoals(goals)
-  else moves = Math.max(14, 18 - Math.floor(id / 10))
+  else moves = moveBudgetFromGoals(goals)
 
   if (indexInChapter === 15) {
     goals.push({ type: 'score_moves', score: baseScore, moves })

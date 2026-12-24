@@ -1016,11 +1016,13 @@ function beginFall(state: GameState) {
     (p) => !p.dead && (p.kind === 'bomb' || p.kind === 'rainbow' || p.kind === 'starburst'),
   ).length
   if (state.special && state.specialAt && liveSpecials < 2) {
-    let target = at(state, state.specialAt.c, state.specialAt.r)
-    if (!target || target.dead) {
-      const col = state.pieces.filter((p) => !p.dead && p.c === state.specialAt!.c)
-      target = col.sort((a, b) => a.r - b.r)[0]
-    }
+    // Only a plain bonbon may turn into a special: overwriting an ice or choco piece removes it without counting it,
+    // and those goals ask for every piece on the board, so the level could no longer be won.
+    const { c: sc, r: sr } = state.specialAt
+    const dist = (p: Piece) => Math.abs(p.c - sc) * state.rows + Math.abs(p.r - sr)
+    const target = state.pieces
+      .filter((p) => !p.dead && p.kind === 'bonbon')
+      .sort((a, b) => dist(a) - dist(b) || a.r - b.r)[0]
     if (target) {
       target.kind = state.special === 'rainbow' ? 'rainbow' : state.special === 'starburst' ? 'starburst' : 'bomb'
       if (target.kind === 'bomb' || target.kind === 'starburst') target.color = state.chainColor
