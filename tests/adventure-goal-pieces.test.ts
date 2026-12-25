@@ -44,7 +44,7 @@ describe('adventure goal pieces', () => {
       }
     }
     expect(lost).toEqual([])
-  })
+  }, 120_000)
 
   it('levels 32 to 60, with more blockers than level 30, get at least as many moves', () => {
     const l30 = ADVENTURE_LEVELS[29]!

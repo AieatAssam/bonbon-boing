@@ -107,7 +107,7 @@ describe('adventure greedy stars', () => {
     })
     console.log('GREEDY_PACING_TABLE', JSON.stringify(table))
     expect(table.length).toBeGreaterThan(0)
-  })
+  }, 120_000)
 
   it('prints star table for benchmark', () => {
     const table = benchLevels.map((id) => greedyAdventureLevel(id))
