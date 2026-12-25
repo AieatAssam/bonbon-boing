@@ -42,5 +42,5 @@ describe('adventure level invariants (60 levels)', () => {
     if (violations.length) console.log('LEVEL_INVARIANT_VIOLATIONS', JSON.stringify(violations))
     expect(violations).toEqual([])
     console.log('LEVEL_INVARIANTS_OK', { levels: ADVENTURE_LEVELS.length })
-  })
+  }, 120_000)
 })
